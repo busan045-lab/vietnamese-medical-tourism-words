@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <!-- 반응형: 모바일/태블릿/PC 화면 폭에 맞춰 렌더링 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>한글 단어 맞추기</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <!-- 1. 상단 제목 -->
+    <header class="app__header">
+      <h1 class="app__title">한글 단어 맞추기</h1>
+      <!-- 2. 짧은 설명 -->
+      <p class="app__subtitle">같은 단어 2장을 찾아보세요.</p>
+    </header>
+
+    <!-- 음성 상태줄 + 발음 테스트 버튼 (모바일에서 음성 작동 여부를 바로 확인) -->
+    <div class="speech-bar">
+      <span id="speech-status" class="speech-status">음성 준비 중…</span>
+      <button id="test-voice-btn" type="button" class="btn-mini">🔊 발음 테스트</button>
+    </div>
+
+    <!-- 3. 상태 표시 영역 -->
+    <section class="status" aria-label="게임 상태">
+      <div class="status__item">
+        <span class="status__label">시도 횟수</span>
+        <span id="attempts" class="status__value">0</span>
+      </div>
+      <div class="status__item">
+        <span class="status__label">성공</span>
+        <span id="matched-pairs" class="status__value">0 / 5</span>
+      </div>
+      <div class="status__item">
+        <span class="status__label">남은 카드</span>
+        <span id="remaining" class="status__value">10</span>
+      </div>
+    </section>
+
+    <!-- 4. 카드 영역 (JS가 카드를 채워 넣습니다) -->
+    <section id="board" class="board" aria-label="카드 영역"></section>
+
+    <!-- 5. 하단 버튼 -->
+    <footer class="controls">
+      <button id="restart-btn" type="button" class="btn btn--primary">다시 시작</button>
+      <!-- 선택된 카드가 있을 때만 활성화됩니다 -->
+      <button id="replay-btn" type="button" class="btn" disabled>발음 다시 듣기</button>
+    </footer>
+  </main>
+
+  <!-- 게임 완료 모달 -->
+  <div id="win-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="win-title" hidden>
+    <div class="modal__content">
+      <h2 id="win-title" class="modal__title">🎉 축하합니다!</h2>
+      <p class="modal__text">모든 카드를 맞췄어요.</p>
+      <p class="modal__text">총 시도 횟수: <span id="final-attempts">0</span>회</p>
+      <button id="modal-restart-btn" type="button" class="btn btn--primary">다시 시작</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

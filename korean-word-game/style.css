@@ -1,0 +1,435 @@
+/* =====================================================================
+ * 모바일 우선(Mobile-first) 스타일
+ * - 기본 규칙은 휴대폰(가로 360px 기준)에 맞춰져 있습니다.
+ * - 화면이 넓어지면(@media min-width) 데스크톱/태블릿용으로 확장합니다.
+ * ===================================================================== */
+
+/* ===== 기본 리셋 & 변수 ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-card-back: #1f6b6b;     /* 뒤집힌 카드(단청) 색 */
+  --color-accent: #34618e;        /* 차분한 네이비 (교육기관 포인트색) */
+  --color-accent-soft: #5b86ad;   /* 보조 포인트 */
+  --color-matched: #2e9e6b;       /* 성공 카드 색 */
+  --color-text: #2b333d;
+  --color-muted: #6b7280;
+  --radius: 14px;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+body {
+  font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif;
+  color: var(--color-text);
+  line-height: 1.4;
+  padding: 16px 12px 28px;
+  min-height: 100vh;
+  /* 연한 아이보리 + 한지 질감 — 교육기관 사이트처럼 깨끗하고 안정적인 배경 */
+  background-color: #f7f2e8;
+  background-image:
+    /* 위쪽에서 은은히 밝아지는 빛 */
+    radial-gradient(120% 80% at 50% -10%, rgba(255, 255, 255, 0.75), transparent 60%),
+    /* 차분한 아이보리 그라데이션 */
+    linear-gradient(180deg, #f9f5ed 0%, #f3ede0 100%),
+    /* 한지 결 느낌의 아주 옅은 가로/세로 패턴 */
+    repeating-linear-gradient(0deg, rgba(150, 120, 70, 0.025) 0 1px, transparent 1px 9px),
+    repeating-linear-gradient(90deg, rgba(150, 120, 70, 0.02) 0 1px, transparent 1px 9px);
+  /* 터치 중 글자/카드가 파랗게 선택되지 않도록 정리 */
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ===== 앱 컨테이너 — 배경과 구분되는 하나의 카드형 영역 ===== */
+.app {
+  max-width: 480px;            /* 데스크톱에서도 휴대폰 앱처럼 폭 제한 */
+  margin: 0 auto;
+  /* 반투명 아이보리 배경으로 배경과 구분 */
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(160, 140, 100, 0.18);
+  border-radius: 18px;
+  box-shadow: 0 6px 24px rgba(60, 45, 20, 0.08);
+  padding: 18px 14px 20px;     /* 좌우 여백 유지 */
+}
+
+.app__header {
+  text-align: center;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  /* 헤더 아래 얇은 구분선 */
+  border-bottom: 1px solid rgba(160, 140, 100, 0.2);
+}
+
+/* 제목 — 차분한 네이비로 단정하게 */
+.app__title {
+  font-size: 1.4rem;
+  color: var(--color-accent);
+  letter-spacing: -0.3px;
+}
+
+/* 제목 아래 은은한 포인트 라인 */
+.app__title::after {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 3px;
+  margin: 8px auto 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-soft));
+}
+
+.app__subtitle {
+  color: var(--color-muted);
+  margin-top: 8px;
+  font-size: 0.9rem;
+}
+
+/* 음성 상태줄: 상태 문구 + 발음 테스트 버튼을 한 줄에 */
+.speech-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+/* 음성 상태 문구 (기본: 차분한 색) */
+.speech-status {
+  font-size: 0.78rem;
+  color: #4b6b5a;
+}
+
+/* 경고 상태(한국어 음성 없음/미지원)일 때만 강조색 */
+.speech-status.is-warning {
+  color: #9a5b00;
+}
+
+/* 작은 "발음 테스트" 버튼 */
+.btn-mini {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  min-height: 36px;
+  border: 1px solid #cdbfa6;
+  border-radius: 999px;
+  background: #fff;
+  color: #6b4f2a;
+  cursor: pointer;
+  font-family: inherit;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.1s, background 0.2s;
+}
+
+.btn-mini:active {
+  transform: scale(0.96);
+  background: #f6efe2;
+}
+
+/* ===== 상태 표시 영역 — 한 줄, 작은 카드 3개 ===== */
+.status {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.status__item {
+  flex: 1;                 /* 셋이 한 줄을 고르게 나눠 가짐 */
+  background: #fff;
+  border: 1px solid rgba(160, 140, 100, 0.16);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 4px rgba(60, 45, 20, 0.06);
+  padding: 8px 4px;
+  text-align: center;
+}
+
+.status__label {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--color-muted);
+}
+
+.status__value {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-accent);   /* 숫자를 포인트 네이비로 또렷하게 */
+}
+
+/* ===== 카드 그리드 — 기본 2열 ===== */
+.board {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+/* 카드 자체: 이미지 + 단어가 함께 들어가도록 정사각 비율 */
+.card {
+  position: relative;
+  aspect-ratio: 1 / 1;       /* 이미지 + 단어 + 뜻 + 발음을 균형 있게 담는 비율 */
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  perspective: 800px;
+  font-family: inherit;
+  /* 터치 사용성 */
+  touch-action: manipulation;     /* 더블탭 확대 방지, 반응 빠르게 */
+  user-select: none;              /* 길게 눌러도 글자 선택 안 됨 */
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 누르는 순간 살짝 작아져 즉각적인 반응을 줍니다 (hover보다 우선) */
+.card:active {
+  transform: scale(0.96);
+}
+
+.card:focus-visible {
+  outline: 3px solid #1f2937;
+  outline-offset: 2px;
+  border-radius: var(--radius);
+}
+
+/* 실제로 회전하는 안쪽 면 (span은 inline이므로 block 필수) */
+.card__inner {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.35s;
+  transform-style: preserve-3d;
+}
+
+/* 열렸을 때 / 맞췄을 때 180도 회전 */
+.card.is-open .card__inner,
+.card.is-matched .card__inner {
+  transform: rotateY(180deg);
+}
+
+/* 앞/뒷면 공통 — 밝은 배경에서도 카드가 또렷이 떠 보이도록 그림자/테두리 보강 */
+.card__face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius);
+  border: 1px solid rgba(60, 45, 20, 0.08);
+  box-shadow: 0 3px 10px rgba(60, 45, 20, 0.12);
+  backface-visibility: hidden;
+  padding: 6px;
+  text-align: center;
+}
+
+/* 뒷면 — BUFS 로고를 카드 중앙에 균형 있게 배치 (텍스트 없음, 이미지 중심).
+   ─ 밝은 배경 위에 로고를 약간의 여백을 두고 표시 → 깔끔한 교육용 느낌
+   ─ 로고가 정사각이라 contain 으로 비율 유지(찌그러짐 없음) */
+.card__back {
+  background-color: #ffffff;   /* 로고 주변 여백용 밝은 배경 */
+  background-image: url("assets/bufs-logo.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 78%;        /* 카드 안에 적당한 여백을 두고 균형 있게 (꽉 차거나 잘리지 않게) */
+}
+
+/* 뒷면 테두리 프레임 (밝은 배경에서도 카드 윤곽이 보이도록 옅은 회색) */
+.card__back::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(90, 90, 90, 0.15);
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+/* 앞면 — 단어가 잘 보이도록 밝은 한지색 바탕 (가독성 최우선) */
+.card__front {
+  transform: rotateY(180deg);
+  color: var(--color-text);
+  background-color: #fdf8ef;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.6), transparent 70%);
+}
+
+/* 앞면 내부 요소들을 위→아래로 균형 있게 배치 (이미지·단어·뜻·발음) */
+.card__front {
+  gap: 2px;
+  padding: 8px 6px;
+}
+
+/* 단어 이미지 영역 (카드 위쪽, 너무 크지 않게) */
+.card__img-wrap {
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2px;
+}
+
+/* 실제 이미지: 비율 유지하며 영역 안에 맞춤 */
+.card__img {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;   /* 가로세로 비율 유지 (찌그러짐 없음) */
+  border-radius: 8px;
+}
+
+/* 이미지 대체용 emoji 아이콘 — 평소엔 숨김 */
+.card__emoji {
+  display: none;
+  font-size: 36px;
+  line-height: 1;
+}
+
+/* 이미지 로드 실패 시: 이미지 숨기고 emoji 표시 (fallback) */
+.card__img-wrap.img-failed .card__img {
+  display: none;
+}
+.card__img-wrap.img-failed .card__emoji {
+  display: block;
+}
+
+/* 카드 안 글자: 한글은 크게(이미지와 함께 보이도록 약간 조정), 뜻/발음은 작게 */
+.card__word {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.card__meaning {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.card__pron {
+  font-size: 0.7rem;
+  color: var(--color-muted);
+  font-style: italic;
+}
+
+/* 성공 카드 — 부드러운 청록 강조 + 은은한 글로우 */
+.card.is-matched .card__front {
+  border: 2px solid var(--color-matched);
+  background: #e9f9f1;
+  box-shadow: 0 0 0 3px rgba(46, 158, 107, 0.18), var(--shadow);
+}
+
+/* "성공" 뱃지 (색상만이 아니라 텍스트로도 성공을 표시) */
+.card__check {
+  margin-top: 4px;
+  background: var(--color-matched);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  letter-spacing: 0.5px;
+}
+
+/* ===== 하단 버튼 — 손가락으로 누르기 쉽게 충분히 크게 ===== */
+.controls {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.btn {
+  flex: 1;                 /* 두 버튼이 가로폭을 고르게 나눔 */
+  min-height: 52px;        /* 터치 영역 충분히 */
+  font-size: 1.05rem;
+  font-weight: 600;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: var(--radius);
+  background: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.1s, background 0.2s, opacity 0.2s;
+}
+
+/* 누르는 순간 즉각 반응 (active 우선) */
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn--primary {
+  background: var(--color-accent);
+  color: #fff;
+  border-color: var(--color-accent);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* hover 효과는 마우스가 있는 기기에서만 (터치에서 sticky hover 방지) */
+@media (hover: hover) {
+  .btn:hover:not(:disabled) {
+    background: #f0f2f7;
+  }
+  .btn--primary:hover:not(:disabled) {
+    background: #2a527a;
+  }
+}
+
+/* ===== 완료 모달 ===== */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+.modal__content {
+  background: #fff;
+  border-radius: 16px;
+  padding: 26px 22px;
+  text-align: center;
+  max-width: 320px;
+  width: 100%;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+}
+
+.modal__title {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+}
+
+.modal__text {
+  margin-bottom: 6px;
+}
+
+.modal__content .btn {
+  margin-top: 12px;
+  width: 100%;
+}
+
+/* ===== 넓은 화면(태블릿/PC): 10장을 5열 2줄로 보기 좋게 ===== */
+@media (min-width: 620px) {
+  .app {
+    max-width: 720px;
+  }
+  .app__title {
+    font-size: 1.7rem;
+  }
+  .board {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
